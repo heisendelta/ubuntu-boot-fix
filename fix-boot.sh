@@ -13,7 +13,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 section() { printf '\n=== %s ===\n' "$*"; }
 
 [[ $EUID -eq 0 ]] || die "run with sudo"
-grep -q 'boot=casper' /proc/cmdline || die "run this from the live USB, not an installed system"
+[[ -d /cdrom/casper ]] || die "run this from the live USB, not an installed system"
 exec > >(tee "$LOG") 2>&1
 
 cleanup() {
